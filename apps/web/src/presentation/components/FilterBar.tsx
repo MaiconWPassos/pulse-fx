@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Globe, DollarSign, TrendingUp } from 'lucide-react';
+import { Star, Globe, DollarSign, TrendingUp, BarChart3 } from 'lucide-react';
 
 interface FilterBarProps {
   selectedCategory: string;
@@ -17,14 +17,14 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   const categories = [
     { id: 'all', label: 'Todos os Indicadores', icon: Globe },
     { id: 'fx', label: 'Câmbio PTAX', icon: DollarSign },
-    { id: 'macro-br', label: 'Macro Brasil', icon: TrendingUp },
+    { id: 'macro-br', label: 'Macro Brasil', icon: BarChart3 },
     { id: 'macro-us', label: 'Macro EUA', icon: TrendingUp },
   ];
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-800/60">
+    <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/60">
       {/* Category Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-2">
         {categories.map((cat) => {
           const Icon = cat.icon;
           const isActive = selectedCategory === cat.id && !favoritesOnly;
@@ -34,10 +34,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               onClick={() => {
                 onSelectCategory(cat.id);
               }}
-              className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold tracking-tight transition-all duration-200 ${
                 isActive
-                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent'
+                  ? 'glass-pill-active text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.25)]'
+                  : 'glass-pill text-slate-400 hover:text-slate-200 hover:border-slate-700 hover:bg-slate-800/40'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -47,17 +47,21 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         })}
       </div>
 
-      {/* Favorites Toggle */}
+      {/* Favorites Toggle Button */}
       <button
         onClick={onToggleFavoritesOnly}
-        className={`flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+        className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 border ${
           favoritesOnly
-            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30 shadow-sm'
-            : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+            ? 'bg-amber-500/15 text-amber-300 border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.2)]'
+            : 'glass-pill text-slate-400 hover:text-slate-200 hover:border-slate-700 hover:bg-slate-800/40'
         }`}
       >
-        <Star className={`w-3.5 h-3.5 ${favoritesOnly ? 'fill-amber-400 text-amber-400' : ''}`} />
-        <span>Meus Favoritos</span>
+        <Star
+          className={`w-3.5 h-3.5 transition-colors ${
+            favoritesOnly ? 'fill-amber-400 text-amber-400' : 'text-slate-400'
+          }`}
+        />
+        <span>Séries Favoritas</span>
       </button>
     </div>
   );
