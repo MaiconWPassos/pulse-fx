@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Indicator {
+  id           String        @id @default(uuid())
+  code         String        @unique
+  name         String
+  description  String
+  source       String
+  category     String
+  frequency    String
+  unit         String
+  limitations  String
+  isFavorite   Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  observations Observation[]
+}
+
+model Observation {
+  id          String    @id @default(uuid())
+  indicatorId String
+  indicator   Indicator @relation(fields: [indicatorId], references: [id], onDelete: Cascade)
+  date        DateTime
+  value       Float
+  createdAt   DateTime  @default(now())
+
+  @@unique([indicatorId, date])
+  @@index([indicatorId, date])
+}
