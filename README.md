@@ -106,3 +106,31 @@ npm run test:coverage
 # Executar checagem de tipos TypeScript
 npm run typecheck
 ```
+
+---
+
+## 6. Engenharia Acelerada por IA — Squad Synkra AIOX
+
+O desenvolvimento deste MVP utilizou o framework **Synkra AIOX** (*AI-Orchestrated System for Full Stack Development*), operando com uma squad especializada de agentes de inteligência artificial autônomos. Cada agente atuou com responsabilidades bem definidas, seguindo o padrão **Story-Driven Development**:
+
+```
+.antigravity/agents/
+├── aiox-master.md      # Orquestração e governança
+├── architect.md        # Arquitetura e decisões técnicas
+├── analyst.md          # PRD e análise de regras de negócio
+├── pm.md & sm.md       # Épicos, roadmap e histórias de usuário
+├── ux-design-expert.md # Design system financeiro e UX
+├── dev.md              # Engenharia full stack e código de produção
+└── qa.md               # Garantia de qualidade e suítes de teste
+```
+
+### Papel e Contribuição de Cada Agente
+
+- **👑 `@aiox-master` (Orquestrador Mestre):** Coordenou o fluxo de trabalho de ponta a ponta, garantindo conformidade com as regras globais e roteando demandas técnicas entre os especialistas.
+- **🏗️ `@architect` (Arquiteto de Solução):** Definiu a estrutura de monorepo (NPM Workspaces), a stack com NestJS, Astro e Tailwind v4, a persistência em PostgreSQL via Prisma ORM e a arquitetura **Domain-Driven Design (DDD)** no frontend (`domain/`, `application/`, `infrastructure/`, `presentation/`).
+- **📊 `@analyst` (Analista de Negócios):** Elaborou a documentação de PRD em `docs/prd/`, mapeou os endpoints públicos do BCB (Olinda/SGS) e FRED, e formalizou as fórmulas matemáticas de variação percentual para séries diárias e mensais.
+- **🎯 `@pm` & 📋 `@sm` (Gestão de Produto e Scrum):** Estruturaram os épicos do projeto e criaram histórias de usuário em `docs/stories/` com critérios de aceite verificáveis e controle de status.
+- **🎨 `@ux-design-expert` (Especialista em UX/UI):** Projetou uma interface de terminal financeiro dark mode (`#0b0f19` canvas, `#141c2e` glassmorphism panels), mini sparklines interativos em SVG e badges visuais sem estéticas genéricas de IA.
+- **💻 `@dev` (Engenheiro Full Stack):** Conduziu a codificação dos serviços NestJS, repositórios Prisma, componentes Astro/React, Dockerfiles multi-stage e micro-commits atômicos e rastreáveis no Git.
+- **🧪 `@qa` (Garantia da Qualidade):** Desenvolveu a suíte de 20 testes unitários automatizados com Vitest, validando regras de domínio, conectores resilientes e casos de uso com 100% de cobertura nos módulos core.
+

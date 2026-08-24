@@ -127,6 +127,7 @@ export const DashboardApp: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
           <div>
             <strong>Pulse FX</strong> — Plataforma de Inteligência e Acompanhamento de Câmbio Oficial e Macroeconomia.
+            <div className="text-[11px] text-amber-400/90 mt-0.5">Aviso: Informação estritamente educacional; não constitui recomendação de investimento.</div>
           </div>
           <div>Dados oficiais: Banco Central do Brasil (BCB) & Federal Reserve Economic Data (FRED).</div>
         </div>
