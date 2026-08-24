@@ -4,6 +4,16 @@
 
 ---
 
+## 📸 Telas da Aplicação
+
+### Terminal Financeiro (Dashboard com Spotlight Cards & Sparklines)
+![Dashboard Pulse FX](./docs/images/dashboard-main.png)
+
+### Análise Detalhada & Histórico Oficial da Série
+![Modal de Detalhes](./docs/images/detail-modal.png)
+
+---
+
 ## 1. Quick Start com Docker Compose 
 
 ### Pré-requisitos
