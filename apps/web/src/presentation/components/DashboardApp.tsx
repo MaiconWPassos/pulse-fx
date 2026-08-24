@@ -11,8 +11,12 @@ import { FilterBar } from './FilterBar';
 import { IndicatorCard } from './IndicatorCard';
 import { IndicatorDetailModal } from './IndicatorDetailModal';
 import { Loader2 } from 'lucide-react';
+import { initWebTelemetry } from '../../infrastructure/telemetry/tracer';
 
 export const DashboardApp: React.FC = () => {
+  useEffect(() => {
+    initWebTelemetry();
+  }, []);
   // DDD Setup
   const repository = useMemo(() => new HttpIndicatorRepository(), []);
   const getIndicatorsUseCase = useMemo(() => new GetIndicatorsUseCase(repository), [repository]);
