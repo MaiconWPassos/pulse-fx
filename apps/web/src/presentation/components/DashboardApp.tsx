@@ -79,7 +79,7 @@ export const DashboardApp: React.FC = () => {
       <Header onSync={handleSync} isSyncing={isSyncing} />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <DisclaimerBanner />
+
 
         <FilterBar
           selectedCategory={selectedCategory}
