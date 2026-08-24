@@ -12,6 +12,12 @@
 ### Análise Detalhada & Histórico Oficial da Série
 ![Modal de Detalhes](./docs/images/detail-modal.png)
 
+### Documentação Interativa da API (Scalar)
+![Documentação Scalar](./docs/images/scalar-api-docs.png)
+
+### Painel de Observabilidade & APM (Grafana)
+![Painel Grafana](./docs/images/grafana-dashboard.png)
+
 ---
 
 ## 1. Quick Start com Docker Compose 
@@ -31,7 +37,7 @@ cp .env.example .env
 # Insira a chave no .env na variável FRED_API_KEY:
 # FRED_API_KEY="coloque_sua_chave_aqui"
 
-# 3. Suba todos os containers (PostgreSQL, NestJS API e Astro Web)
+# 3. Suba todos os containers (PostgreSQL, Grafana, Tempo, Prometheus, NestJS API e Astro Web)
 docker-compose up --build -d
 ```
 
@@ -47,8 +53,12 @@ npm run dev
 
 ### URLs de Acesso
 - **Frontend Web Terminal (Astro + React):** [http://localhost:4321](http://localhost:4321)
+- **Painel de Observabilidade & APM (Grafana):** [http://localhost:3001](http://localhost:3001) *(Acesso direto pré-configurado)*
+- **Documentação Interativa da API (Scalar):** [http://localhost:3000/api/docs](http://localhost:3000/api/docs)
+- **Schema OpenAPI JSON:** [http://localhost:3000/api/docs-json](http://localhost:3000/api/docs-json)
 - **Backend REST API (NestJS):** [http://localhost:3000/api/v1/indicators](http://localhost:3000/api/v1/indicators)
 - **API Healthcheck:** [http://localhost:3000/api/v1/health](http://localhost:3000/api/v1/health)
+- **OpenTelemetry / Tempo OTLP Traces:** `http://localhost:4318` (HTTP OTLP) / `http://localhost:4317` (gRPC)
 
 ---
 
@@ -119,7 +129,44 @@ npm run typecheck
 
 ---
 
-## 6. Engenharia Acelerada por IA — Squad Synkra AIOX
+## 6. Documentação da API com Scalar & Observabilidade com SigNoz
+
+### 6.1. Documentação Interativa com Scalar (`/api/docs`)
+O Pulse FX adota o **Scalar API Reference** integrado ao OpenAPI/Swagger do NestJS, oferecendo uma experiência de documentação interativa e moderna com tema dark:
+
+- **Acesso:** [http://localhost:3000/api/docs](http://localhost:3000/api/docs)
+- **Schema OpenAPI 3.0 (JSON):** [http://localhost:3000/api/docs-json](http://localhost:3000/api/docs-json)
+- **Recursos Disponíveis:**
+  - Playground para teste direto dos endpoints (`GET /api/v1/indicators`, `GET /api/v1/indicators/:id`, `POST /api/v1/indicators/:id/favorite`, `POST /api/v1/sync`).
+  - Geração instantânea de snippets de código para integração em **cURL, JavaScript, TypeScript, Python e Go**.
+  - Documentação dos contratos de DTOs, campos obrigatórios, códigos de status HTTP e regras de variação.
+
+### 6.2. Observabilidade Full-Stack com Grafana & Tempo (OpenTelemetry)
+A arquitetura implementa o padrão aberto **OpenTelemetry (OTel)** para monitoramento de métricas e rastreamento distribuído ponta a ponta (Distributed Tracing):
+
+- **Painel Visual Grafana (Web UI):** [http://localhost:3001](http://localhost:3001)
+  - Acesso direto pré-configurado sem necessidade de login ou cadastro manual.
+  - Dashboard operacional pré-carregado: **`Pulse FX — Visão Geral & APM Dashboard`**.
+- **Distributed Tracing com Grafana Tempo (`http://localhost:3200`):**
+  - Porta `4318` (HTTP OTLP / CORS) & Porta `4317` (gRPC OTLP).
+  - Coleta automática de traces e spans do backend e do frontend.
+- **Métricas com Prometheus (`http://localhost:9090`):**
+  - Scrape de integridade e tempos de resposta dos serviços monitorados.
+- **Instrumentação do Backend NestJS ([`apps/api/src/tracing.ts`](./apps/api/src/tracing.ts)):**
+  - Rastreamento automático de todas as requisições HTTP, tempo de execução das consultas SQL no PostgreSQL via Prisma e chamadas externas para as APIs do BCB e FRED.
+- **Instrumentação do Frontend Web ([`apps/web/src/infrastructure/telemetry/tracer.ts`](./apps/web/src/infrastructure/telemetry/tracer.ts)):**
+  - Propagação de cabeçalhos de contexto W3C (`traceparent`) nas requisições `fetch` para correlação de traces entre o clique do usuário e a resposta da API.
+- **Resiliência:** A camada de telemetria é completamente desacoplada; se o backend de traces estiver temporariamente inacessível, a aplicação opera em modo gracioso sem impacto na performance.
+
+#### Como Acessar e Explorar o Grafana
+1. Abra **[http://localhost:3001](http://localhost:3001)** no navegador.
+2. O dashboard **`Pulse FX — Visão Geral & APM Dashboard`** abrirá automaticamente na tela.
+3. No painel **OpenTelemetry Traces & Spans (Tempo APM)**, inspecione a timeline e a cascata detalhada de cada requisição.
+4. Visualize o status de saúde e tempo de atividade no painel **Status dos Serviços Monitorados**.
+
+---
+
+## 7. Engenharia Acelerada por IA — Squad Synkra AIOX
 
 O desenvolvimento deste MVP utilizou o framework **Synkra AIOX** (*AI-Orchestrated System for Full Stack Development*), operando com uma squad especializada de agentes de inteligência artificial autônomos. Cada agente atuou com responsabilidades bem definidas, seguindo o padrão **Story-Driven Development**:
 
@@ -131,7 +178,8 @@ O desenvolvimento deste MVP utilizou o framework **Synkra AIOX** (*AI-Orchestrat
 ├── pm.md & sm.md       # Épicos, roadmap e histórias de usuário
 ├── ux-design-expert.md # Design system financeiro e UX
 ├── dev.md              # Engenharia full stack e código de produção
-└── qa.md               # Garantia de qualidade e suítes de teste
+├── qa.md               # Garantia de qualidade e suítes de teste
+└── devops.md           # Orquestração Docker, CI/CD e esteira de observabilidade
 ```
 
 ### Papel e Contribuição de Cada Agente
@@ -143,10 +191,11 @@ O desenvolvimento deste MVP utilizou o framework **Synkra AIOX** (*AI-Orchestrat
 - **🎨 `@ux-design-expert` (Especialista em UX/UI):** Projetou uma interface de terminal financeiro dark mode (`#0b0f19` canvas, `#141c2e` glassmorphism panels), mini sparklines interativos em SVG e badges visuais sem estéticas genéricas de IA.
 - **💻 `@dev` (Engenheiro Full Stack):** Conduziu a codificação dos serviços NestJS, repositórios Prisma, componentes Astro/React, Dockerfiles multi-stage e micro-commits atômicos e rastreáveis no Git.
 - **🧪 `@qa` (Garantia da Qualidade):** Desenvolveu a suíte de 44 testes unitários automatizados com Vitest, validando regras de domínio, conectores resilientes e casos de uso com ~100% de cobertura nos módulos core.
+- **⚡ `@devops` (Engenheiro DevOps & Release Manager):** Configurou a orquestração multicontainer via Docker Compose (PostgreSQL, Grafana, Tempo, Prometheus, API, Web), pipelines de CI/CD no GitHub Actions, qualidade pré-deploy e a esteira de observabilidade e distributed tracing com OpenTelemetry.
 
 ---
 
-## 7. Índice da Documentação do Projeto (`docs/`)
+## 8. Índice da Documentação do Projeto (`docs/`)
 
 Toda a documentação técnica e de produto gerada pela squad de agentes de IA está organizada no diretório [`docs/`](./docs/):
 
@@ -154,6 +203,7 @@ Toda a documentação técnica e de produto gerada pela squad de agentes de IA e
 - [**docs/prd/01-overview.md**](./docs/prd/01-overview.md) — Visão geral do produto, problema de negócio, personas e métricas de sucesso.
 - [**docs/prd/02-data-sources.md**](./docs/prd/02-data-sources.md) — Mapeamento detalhado das APIs públicas (BCB Olinda PTAX, BCB SGS, FRED API) e justificativa dos indicadores.
 - [**docs/prd/03-business-rules.md**](./docs/prd/03-business-rules.md) — Fórmulas matemáticas de variação %, regras de dias úteis, defasagem e tratamento de feriados.
+- [**docs/prd/04-scalar-grafana-observability.md**](./docs/prd/04-scalar-grafana-observability.md) — Especificação técnica da documentação interativa Scalar e observabilidade Grafana com Tempo (OpenTelemetry).
 
 ### 🏛️ Decisões de Arquitetura de Software
 - [**docs/architecture/01-monorepo.md**](./docs/architecture/01-monorepo.md) — Topologia do Monorepo NPM Workspaces, isolamento de dependências e pacote `@pulse-fx/shared`.
@@ -169,5 +219,7 @@ Toda a documentação técnica e de produto gerada pela squad de agentes de IA e
 - [**Story 5.2**](./docs/stories/story-5.2-clean-ui-labels.md) — Refinamento de labels visuais e remoção de termos de engenharia da UI.
 - [**Story 6.1**](./docs/stories/story-6.1-unit-test-coverage.md) — Suíte completa de 44 testes automatizados com cobertura de 100%.
 - [**Story 7.1**](./docs/stories/story-7.1-docker-compose-documentation.md) — Orquestração multicontainer via Docker Compose e documentação do projeto.
+- [**Story 8.1**](./docs/stories/story-8.1-scalar-api-docs.md) — Documentação interativa e moderna da API com **Scalar** (`/api/docs`).
+- [**Story 8.2**](./docs/stories/story-8.2-grafana-observability.md) — Observabilidade e Distributed Tracing com **Grafana** e Tempo (OpenTelemetry).
 
 
