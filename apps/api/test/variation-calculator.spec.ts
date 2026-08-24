@@ -18,6 +18,22 @@ describe('VariationCalculator', () => {
     expect(res.changePercent).toBe(0);
   });
 
+  it('should handle invalid date formats gracefully', () => {
+    const obs = [{ date: 'invalid-date', value: 5.50 }];
+    const res = VariationCalculator.calculate(obs, 'monthly');
+    expect(res.latestValue).toBe(5.50);
+    expect(res.denominatorPeriod).toBe('1 mês anterior');
+  });
+
+  it('should handle zero previous value without crashing', () => {
+    const obs = [
+      { date: '2026-08-23', value: 0 },
+      { date: '2026-08-24', value: 5.50 },
+    ];
+    const res = VariationCalculator.calculate(obs, 'daily');
+    expect(res.changePercent).toBeNull();
+  });
+
   it('should correctly calculate positive percentage variation for daily FX series', () => {
     const obs = [
       { date: '2026-08-23', value: 5.00 },
@@ -26,7 +42,7 @@ describe('VariationCalculator', () => {
     const res = VariationCalculator.calculate(obs, 'daily');
     expect(res.latestValue).toBe(5.50);
     expect(res.previousValue).toBe(5.00);
-    expect(res.changePercent).toBe(10); // ((5.5 - 5) / 5) * 100 = 10%
+    expect(res.changePercent).toBe(10);
     expect(res.denominatorPeriod).toBe('1 dia útil anterior');
   });
 
@@ -38,7 +54,7 @@ describe('VariationCalculator', () => {
     const res = VariationCalculator.calculate(obs, 'monthly');
     expect(res.latestValue).toBe(9.00);
     expect(res.previousValue).toBe(10.00);
-    expect(res.changePercent).toBe(-10); // ((9 - 10) / 10) * 100 = -10%
+    expect(res.changePercent).toBe(-10);
     expect(res.denominatorPeriod).toBe('1 mês anterior');
   });
 
