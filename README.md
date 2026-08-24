@@ -142,5 +142,32 @@ O desenvolvimento deste MVP utilizou o framework **Synkra AIOX** (*AI-Orchestrat
 - **🎯 `@pm` & 📋 `@sm` (Gestão de Produto e Scrum):** Estruturaram os épicos do projeto e criaram histórias de usuário em `docs/stories/` com critérios de aceite verificáveis e controle de status.
 - **🎨 `@ux-design-expert` (Especialista em UX/UI):** Projetou uma interface de terminal financeiro dark mode (`#0b0f19` canvas, `#141c2e` glassmorphism panels), mini sparklines interativos em SVG e badges visuais sem estéticas genéricas de IA.
 - **💻 `@dev` (Engenheiro Full Stack):** Conduziu a codificação dos serviços NestJS, repositórios Prisma, componentes Astro/React, Dockerfiles multi-stage e micro-commits atômicos e rastreáveis no Git.
-- **🧪 `@qa` (Garantia da Qualidade):** Desenvolveu a suíte de 20 testes unitários automatizados com Vitest, validando regras de domínio, conectores resilientes e casos de uso com 100% de cobertura nos módulos core.
+- **🧪 `@qa` (Garantia da Qualidade):** Desenvolveu a suíte de 44 testes unitários automatizados com Vitest, validando regras de domínio, conectores resilientes e casos de uso com ~100% de cobertura nos módulos core.
+
+---
+
+## 7. Índice da Documentação do Projeto (`docs/`)
+
+Toda a documentação técnica e de produto gerada pela squad de agentes de IA está organizada no diretório [`docs/`](./docs/):
+
+### 📄 Requisitos & Regras de Negócio (PRD)
+- [**docs/prd/01-overview.md**](./docs/prd/01-overview.md) — Visão geral do produto, problema de negócio, personas e métricas de sucesso.
+- [**docs/prd/02-data-sources.md**](./docs/prd/02-data-sources.md) — Mapeamento detalhado das APIs públicas (BCB Olinda PTAX, BCB SGS, FRED API) e justificativa dos indicadores.
+- [**docs/prd/03-business-rules.md**](./docs/prd/03-business-rules.md) — Fórmulas matemáticas de variação %, regras de dias úteis, defasagem e tratamento de feriados.
+
+### 🏛️ Decisões de Arquitetura de Software
+- [**docs/architecture/01-monorepo.md**](./docs/architecture/01-monorepo.md) — Topologia do Monorepo NPM Workspaces, isolamento de dependências e pacote `@pulse-fx/shared`.
+- [**docs/architecture/02-api-spec.md**](./docs/architecture/02-api-spec.md) — Especificação técnica dos endpoints REST (`/api/v1/indicators`, `/api/v1/sync`, `/api/v1/health`) e DTOs.
+- [**docs/architecture/03-frontend-ddd.md**](./docs/architecture/03-frontend-ddd.md) — Arquitetura **Domain-Driven Design (DDD)** no frontend (`domain/`, `application/`, `infrastructure/`, `presentation/`).
+
+### 📋 Histórias de Usuário & Entregas (Story-Driven Development)
+- [**Story 1.1**](./docs/stories/story-1.1-monorepo-foundation.md) — Fundação do monorepo, TypeScript compartilhado e tipagens.
+- [**Story 2.1**](./docs/stories/story-2.1-data-connectors-sync.md) — Conectores resilientes BCB (PTAX, Selic, IPCA) e FRED (FEDFUNDS, CPI, DGS10).
+- [**Story 3.1**](./docs/stories/story-3.1-persistence-migrations.md) — Persistência relacional em PostgreSQL com Prisma ORM e DDL auto-inicializável.
+- [**Story 4.1**](./docs/stories/story-4.1-api-endpoints-favorites.md) — Endpoints REST NestJS com suporte a filtros e marcação de favoritos.
+- [**Story 5.1**](./docs/stories/story-5.1-frontend-dashboard-detail.md) — Terminal visual Astro + React com sparklines interativas e modal.
+- [**Story 5.2**](./docs/stories/story-5.2-clean-ui-labels.md) — Refinamento de labels visuais e remoção de termos de engenharia da UI.
+- [**Story 6.1**](./docs/stories/story-6.1-unit-test-coverage.md) — Suíte completa de 44 testes automatizados com cobertura de 100%.
+- [**Story 7.1**](./docs/stories/story-7.1-docker-compose-documentation.md) — Orquestração multicontainer via Docker Compose e documentação do projeto.
+
 
