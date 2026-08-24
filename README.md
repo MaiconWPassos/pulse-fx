@@ -10,13 +10,29 @@
 - Docker & Docker Compose instalados.
 - Node.js v24+ (opcional para desenvolvimento local sem container).
 
-### Rodando o ambiente completo
+### Executando com Docker Compose (< 5 minutos)
+
 ```bash
 # 1. Copie o arquivo de variáveis de ambiente
 cp .env.example .env
 
-# 2. Suba todos os containers (PostgreSQL, NestJS API e Astro Web)
+# 2. (Opcional) Configure sua chave da API do FRED no arquivo .env
+# Registre-se gratuitamente em: https://fredaccount.stlouisfed.org/apikeys
+# NOTA: Caso não informe a chave, o Pulse FX utilizará dados históricos locais resilientes sem interromper a execução.
+FRED_API_KEY="sua_chave_aqui"
+
+# 3. Suba todos os containers (PostgreSQL, NestJS API e Astro Web)
 docker-compose up --build -d
+```
+
+### Executando Localmente (Modo Desenvolvimento)
+
+```bash
+# 1. Instalar dependências no monorepo
+npm install
+
+# 2. Iniciar todos os serviços em paralelo
+npm run dev
 ```
 
 ### URLs de Acesso
