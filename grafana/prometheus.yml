@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'tempo'
+    static_configs:
+      - targets: ['tempo:3200']
+  - job_name: 'pulse-fx-api'
+    metrics_path: '/api/v1/health'
+    static_configs:
+      - targets: ['api:3000']
