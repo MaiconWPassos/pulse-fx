@@ -16,10 +16,10 @@
 # 1. Copie o arquivo de variáveis de ambiente
 cp .env.example .env
 
-# 2. (Opcional) Configure sua chave da API do FRED no arquivo .env
-# Registre-se gratuitamente em: https://fredaccount.stlouisfed.org/apikeys
-# NOTA: Caso não informe a chave, o Pulse FX utilizará dados históricos locais resilientes sem interromper a execução.
-FRED_API_KEY="sua_chave_aqui"
+# 2. Configure sua chave da API do FRED no arquivo .env
+# Obtenha sua chave gratuitamente em: https://fredaccount.stlouisfed.org/apikeys
+# Insira a chave no .env na variável FRED_API_KEY:
+# FRED_API_KEY="coloque_sua_chave_aqui"
 
 # 3. Suba todos os containers (PostgreSQL, NestJS API e Astro Web)
 docker-compose up --build -d
