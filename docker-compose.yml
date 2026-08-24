@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pulse-fx-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: pulseuser
+      POSTGRES_PASSWORD: pulsepassword
+      POSTGRES_DB: pulsefx
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pulseuser -d pulsefx"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: pulse-fx-api
+    restart: always
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://pulseuser:pulsepassword@postgres:5432/pulsefx?schema=public
+      FRED_API_KEY: ${FRED_API_KEY:-}
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: pulse-fx-web
+    restart: always
+    environment:
+      NODE_ENV: production
+      PORT: 4321
+    ports:
+      - "4321:4321"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
