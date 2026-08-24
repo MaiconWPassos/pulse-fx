@@ -12,6 +12,7 @@ COPY packages/shared packages/shared
 COPY apps/web apps/web
 
 RUN npm run build --workspace=packages/shared
+RUN npm run test --workspace=apps/web
 RUN npm run build --workspace=apps/web
 
 FROM node:24-alpine AS runner

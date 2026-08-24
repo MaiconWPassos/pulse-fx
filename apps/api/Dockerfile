@@ -15,6 +15,7 @@ COPY apps/api apps/api
 
 RUN npm run build --workspace=packages/shared
 RUN npx prisma generate --schema=apps/api/prisma/schema.prisma
+RUN npm run test --workspace=apps/api
 RUN npm run build --workspace=apps/api
 
 FROM node:24-alpine AS runner

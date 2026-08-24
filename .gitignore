@@ -16,6 +16,12 @@ build/
 *.log
 logs/
 
+# Test Coverage
+coverage/
+*/coverage/
+**/coverage/
+*.lcov
+
 # IDE & OS (AIOX)
 .DS_Store
 Thumbs.db
