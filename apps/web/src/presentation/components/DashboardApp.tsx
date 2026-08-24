@@ -126,9 +126,9 @@ export const DashboardApp: React.FC = () => {
       <footer className="border-t border-slate-800/60 bg-slate-950/80 py-6 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
           <div>
-            <strong>Pulse FX Terminal</strong> — Desenvolvido com NestJS + Astro + React + Tailwind v4 + PostgreSQL.
+            <strong>Pulse FX</strong> — Plataforma de Inteligência e Acompanhamento de Câmbio Oficial e Macroeconomia.
           </div>
-          <div>Fontes oficiais: Banco Central do Brasil (BCB Olinda/SGS) & FRED API.</div>
+          <div>Dados oficiais: Banco Central do Brasil (BCB) & Federal Reserve Economic Data (FRED).</div>
         </div>
       </footer>
     </div>

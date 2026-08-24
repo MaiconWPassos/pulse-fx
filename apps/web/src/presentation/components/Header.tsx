@@ -21,7 +21,7 @@ export const Header: React.FC<HeaderProps> = ({ onSync, isSyncing }) => {
                 Pulse FX
               </span>
               <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                MVP Terminal
+                Terminal Financeiro
               </span>
             </div>
             <p className="text-xs text-slate-400 hidden sm:block">
