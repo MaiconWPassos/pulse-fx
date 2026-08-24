@@ -41,3 +41,6 @@ jobs:
 
       - name: Build Web
         run: npm run build --workspace=apps/web
+
+      - name: Verify Docker Compose Build
+        run: docker compose build
