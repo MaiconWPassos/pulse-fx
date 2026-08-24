@@ -86,7 +86,7 @@ npm run dev
 ## 3. Séries Escolhidas e Justificativas (2–5 linhas por indicador)
 
 | Código | Fonte | Nome | Frequência | Justificativa |
-| uppercase | --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- | :--- |
 | **USD_BRL** | BCB Olinda/SGS | Dólar PTAX | Diária | Referência oficial de câmbio no Brasil para contratos e importações. Fundamental para acompanhar a pressão cambial e inflação importada. |
 | **EUR_BRL** | BCB Olinda/SGS | Euro PTAX | Diária | Medida da força da moeda comum europeia em relação ao Real, relevante para comércio exterior Brasil-UE. |
 | **SELIC** | BCB SGS (432) | Taxa SELIC Meta | Mensal/Copom | Taxa básica de juros do Brasil. Define o custo do crédito e a rentabilidade da renda fixa nacional. |
