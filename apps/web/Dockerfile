@@ -22,10 +22,10 @@ ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=4321
 
+RUN npm install -g serve
+
 COPY --from=builder /app/apps/web/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/apps/web/package.json ./package.json
 
 EXPOSE 4321
 
-CMD ["node", "./dist/server/entry.mjs"]
+CMD ["serve", "-s", "dist", "-l", "4321"]
