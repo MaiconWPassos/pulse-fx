@@ -1,5 +1,3 @@
-
-
 # Environment & Secrets (AIOX)
 .env
 .env.local
@@ -14,6 +12,7 @@ node_modules
 # Build & Logs (AIOX)
 dist/
 build/
+.astro/
 *.log
 logs/
 
